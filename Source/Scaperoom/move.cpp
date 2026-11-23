@@ -20,12 +20,8 @@ void Umove::BeginPlay()
 	Super::BeginPlay();
 	
 	startLocation = GetOwner()->GetActorLocation();
-	targetLocation = startLocation + moveOffset;
-
-	// ...
-	
+	SetShouldMove(false);
 }
-
 
 // Called every frame
 void Umove::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
@@ -44,6 +40,24 @@ void Umove::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentT
 		GetOwner()->SetActorLocation(newLocation);
 
 	}
-	// ...
+	// ...m
+}
+
+void Umove::SetShouldMove(bool moveValue)
+{
+	shouldMove = moveValue;
+	if (shouldMove)
+	{
+		targetLocation = startLocation + moveOffset;
+	}
+	else
+	{
+		targetLocation = startLocation;
+	}
+}
+
+bool Umove::GetShouldMove() const
+{
+	return shouldMove;
 }
 

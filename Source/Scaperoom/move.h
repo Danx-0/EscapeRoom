@@ -1,5 +1,5 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
+//----NOTAAAASS----
+//normalmente TODAS las variables son privadas
 #pragma once
 
 #include "CoreMinimal.h"
@@ -23,6 +23,13 @@ protected:
 public:	
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
+	void SetShouldMove(bool moveValue);
+
+	bool GetShouldMove() const;
+
+	UPROPERTY(EditAnywhere)
+	bool shouldMove = false;
 
 	UPROPERTY(EditAnywhere) //EQUIVALE A SERILIAZED
 

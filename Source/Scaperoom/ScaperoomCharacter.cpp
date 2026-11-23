@@ -1,5 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
-
+//Recondacion es poner todos los include dentro del .h
 #include "ScaperoomCharacter.h"
 #include "Animation/AnimInstance.h"
 #include "Camera/CameraComponent.h"
@@ -59,6 +58,8 @@ void AScaperoomCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
 		// Looking/Aiming
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AScaperoomCharacter::LookInput);
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AScaperoomCharacter::LookInput);
+
+		EnhancedInputComponent->BindAction(Interact, ETriggerEvent::Triggered, this, &AScaperoomCharacter::DoInteract);
 	}
 	else
 	{
@@ -117,4 +118,10 @@ void AScaperoomCharacter::DoJumpEnd()
 {
 	// pass StopJumping to the character
 	StopJumping();
+}
+
+void AScaperoomCharacter::DoInteract()
+{
+	UE_LOG(LogTemp, Display, TEXT("U Interact!!!!"));
+	GEngine->AddOnScreenDebugMessage(1, 5, FColor::Red, TEXT("U Interact!!!!"));
 }
