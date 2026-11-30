@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
+#include "Lock.h"
 #include "CollectableItem.h"
 #include "ScaperoomCharacter.generated.h"
 

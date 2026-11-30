@@ -8,7 +8,7 @@ ALock::ALock()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
-	Tags.Add("Look");
+	Tags.Add("Lock");
 
 	rootComp = CreateDefaultSubobject<USceneComponent>(TEXT("Root Comp"));
 	SetRootComponent(rootComp);
