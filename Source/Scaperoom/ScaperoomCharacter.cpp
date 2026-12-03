@@ -122,6 +122,7 @@ void AScaperoomCharacter::DoJumpEnd()
 
 void AScaperoomCharacter::DoInteract()
 {
+
 	FVector start = FirstPersonCameraComponent->GetComponentLocation();
 	FVector end = start + (FirstPersonCameraComponent->GetForwardVector() * 300);
 	
@@ -139,7 +140,7 @@ void AScaperoomCharacter::DoInteract()
 		if (hitActor->ActorHasTag("CollectableItem"))
 		{
 
-			ACollectableItem* currentItem = Cast<ACollectableItem>(hitActor);
+			ANewCollectableItem* currentItem = Cast<ANewCollectableItem>(hitActor);
 			if (currentItem)
 			{
 				GEngine->AddOnScreenDebugMessage(1, 5, FColor::Green, FString::Printf(TEXT("Get Item $s"), *currentItem->itemName));
@@ -151,7 +152,7 @@ void AScaperoomCharacter::DoInteract()
 
 		else if (hitActor->ActorHasTag("Lock"))
 		{
-			ALock* lockItem = Cast<ALock>(hitActor);
+			ANewLock* lockItem = Cast<ANewLock>(hitActor);
 			if (lockItem)
 			{
 				if (!lockItem->GetIsKeyPlaced())
@@ -176,6 +177,5 @@ void AScaperoomCharacter::DoInteract()
 		}
 	}
 
-	UE_LOG(LogTemp, Display, TEXT("U Interact!!!!"));
-	GEngine->AddOnScreenDebugMessage(1, 5, FColor::Red, TEXT("U Interact!!!!"));
+
 }

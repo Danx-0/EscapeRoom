@@ -5,8 +5,8 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
-#include "Lock.h"
-#include "CollectableItem.h"
+#include "NewLock.h"
+#include "NewCollectableItem.h"
 #include "ScaperoomCharacter.generated.h"
 
 class UInputComponent;
@@ -57,6 +57,9 @@ protected:
 	
 public:
 	AScaperoomCharacter();
+	UPROPERTY(VisibleAnywhere)
+	TArray<FString> Inventory;
+
 
 protected:
 
@@ -99,8 +102,5 @@ public:
 	/** Returns first person camera component **/
 	UCameraComponent* GetFirstPersonCameraComponent() const { return FirstPersonCameraComponent; }
 
-
-	UPROPERTY(VisibleAnywhere)
-	TArray<FString> Inventory;
 };
 
