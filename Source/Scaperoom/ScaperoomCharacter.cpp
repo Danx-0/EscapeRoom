@@ -132,7 +132,7 @@ void AScaperoomCharacter::DoInteract()
 	DrawDebugSphere(GetWorld(), end, 25, 10, FColor::Blue, false, 5);
 
 	FHitResult hit;
-	bool hashit = GetWorld()->SweepSingleByChannel(hit, start, end, FQuat::Identity, ECC_GameTraceChannel3, interactSphere);
+	bool hashit = GetWorld()->SweepSingleByChannel(hit, start, end, FQuat::Identity, ECC_GameTraceChannel2, interactSphere);
 
 	if (hashit)
 	{
